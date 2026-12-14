@@ -78,6 +78,20 @@ export const projects = [
     repo: ''
   },
   {
+    id: 'jhayne-store',
+    title: 'Jhayne Store',
+    kind: 'Hair e-commerce store, live',
+    year: '2026',
+    summary:
+      'An online store for wigs and hair bundles. Shoppers choose a length, fill a bag and check out on WhatsApp: the order opens in the shop’s chat already written out and is saved for the owner to track. Django and PostgreSQL on Supabase, with an admin for products, prices by length and orders, light and dark themes, and deployment on Vercel.',
+    stack: ['Django', 'PostgreSQL', 'Supabase', 'JavaScript', 'Vercel'],
+    shot: 'Jhayne Store homepage with the headline “Wigs and bundles, cut to the length you want” beside a photo of a model with long dark waves',
+    cover: '/work/jhayne-store-cover.webp',
+    shape: 'wide',
+    live: 'https://jhayne-store.vercel.app/',
+    repo: ''
+  },
+  {
     id: 'result-portal',
     title: 'Result Portal',
     kind: 'Academic results platform',
