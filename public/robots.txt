@@ -44,4 +44,4 @@ Allow: /
 User-agent: *
 Allow: /
 
-Sitemap: https://my-portfolio-seven-lovat-26.vercel.app/sitemap.xml
+Sitemap: https://peace-udochi-portfolio.vercel.app/sitemap.xml

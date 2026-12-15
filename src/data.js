@@ -6,7 +6,7 @@
 // ─────────────────────────────────────────────────────────────
 
 export const site = {
-  url: 'https://my-portfolio-seven-lovat-26.vercel.app',
+  url: 'https://peace-udochi-portfolio.vercel.app',
   // Google Search Console → "HTML tag" method: paste only the content="…" value here.
   googleSiteVerification: '',
   // Contact form delivery (Web3Forms). Paste your Web3Forms access key here.
@@ -139,8 +139,8 @@ export const projects = [
     kind: 'Food ordering & delivery platform',
     year: '2025',
     summary:
-      'A full-stack food ordering platform. Customers browse the menu, build a cart and check out; a Go API handles authentication, restaurant management, orders and payments.',
-    stack: ['Go', 'React', 'REST APIs', 'Authentication'],
+      'A full-stack food ordering platform. Customers browse the menu, build a cart and check out; a Go API handles authentication, restaurant management, orders and payments, deployed on Cloudflare Workers.',
+    stack: ['Go', 'React', 'REST APIs', 'Authentication', 'Cloudflare Workers'],
     shot: 'FoodDash mobile home screen: a “What are you craving?” banner, menu categories and a burger listing priced in naira',
     cover: '/work/fooddash-cover.webp',
     shape: 'phone',
@@ -234,7 +234,9 @@ export const earlierCareer = {
 export const education = [
   { school: 'Semicolon Africa', award: 'Diploma in Software Engineering', years: '2025 – 2026' },
   { school: 'AltSchool Africa', award: 'Diploma in Cloud Engineering', years: '2024 – 2025' },
-  { school: 'Imo State University', award: 'B.Sc. Accounting', years: '2023' }
+  { school: 'Imo State University', award: 'B.Sc. Accounting', years: '2023' },
+  { school: 'Henley Business School', award: 'Certificate in Business', years: '2026' },
+  { school: 'Udemy', award: 'Certificate in Prompt Engineering', years: '2025' }
 ];
 
 // Tools: `mark` is a short monogram drawn in the tile (no brand logos).
@@ -249,4 +251,4 @@ export const tools = [
   { name: 'PostgreSQL', mark: 'Pg', use: 'Data modelling and queries' }
 ];
 
-export const alsoUse = ['FastAPI', 'Flask', 'TypeScript', 'Next.js', 'Redux', 'MySQL', 'MongoDB', 'Firebase', 'Docker', 'AWS (EC2, RDS, S3, IAM)', 'Nginx', 'Git & GitHub', 'CI/CD'];
+export const alsoUse = ['FastAPI', 'Flask', 'Pydantic', 'TypeScript', 'Next.js', 'Redux', 'MySQL', 'MongoDB', 'Firebase', 'Docker', 'AWS (EC2, RDS, S3, IAM)', 'Nginx', 'Vercel', 'Cloudflare Workers', 'Supabase', 'Git & GitHub', 'CI/CD'];
