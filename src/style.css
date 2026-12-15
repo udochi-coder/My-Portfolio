@@ -25,7 +25,7 @@ header a{text-decoration:none;display:inline-flex;align-items:center;min-height:
 header b{font:800 21px/1 var(--d);white-space:nowrap}
 nav{display:flex;gap:clamp(14px,2.2vw,32px);font-weight:500}
 nav a:hover{text-decoration:underline;text-underline-offset:5px}
-header.on-wine{color:var(--blush);background:var(--wine)}header.on-bg{background:var(--bg)}
+header.on-wine{color:var(--blush);background:rgb(26 15 46/.985)}header.on-bg{background:color-mix(in srgb,var(--bg) 98.5%,transparent)}
 
 #top{position:relative;height:100svh;min-height:560px;display:flex;align-items:flex-end}
 #top h1{position:absolute;left:0;right:0;top:24svh;text-align:center;font:750 clamp(64px,14vw,230px)/.9 var(--d);transition:opacity .4s;pointer-events:none}
