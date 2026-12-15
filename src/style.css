@@ -90,10 +90,8 @@ fieldset{border:0;border-top:1px solid;margin:0;padding:10px 0 12px;display:grid
 .edu h2{font-size:clamp(34px,3.6vw,50px)}
 .edu li{display:grid;grid-template-columns:1.3fr 1fr auto;gap:16px;padding:12px 0;border-bottom:1px solid #1a0f2e55}
 .edu li b{font-weight:650}.edu p{margin-top:20px;max-width:64ch}
-#about{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
-#about img{width:100%;height:100%;min-height:560px;max-height:920px;object-fit:cover;display:block}
-.bio{padding:clamp(48px,9vh,110px) clamp(18px,6vw,96px);align-self:center;display:grid;gap:18px;font-size:17px}
-.bio h2{margin-bottom:8px;font-size:clamp(30px,3.4vw,48px)}.bio p{max-width:60ch}
+.bio{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:28px clamp(32px,6vw,96px);padding-block:clamp(64px,12vh,130px);font-size:17px}
+.bio h2{font-size:clamp(32px,4vw,56px)}.bio p{max-width:60ch}.bio p+p{margin-top:18px}
 
 #contact{min-height:100svh;display:flex;align-items:center;padding-block:96px 40px}
 form{width:min(50%,560px)}
@@ -107,7 +105,7 @@ footer{background:var(--wine);color:var(--blush)}
 footer .w{display:flex;flex-wrap:wrap;gap:4px 30px;align-items:center;padding-block:22px}
 footer a{display:inline-flex;align-items:center;min-height:44px}footer span{margin-right:auto}
 
-#about{scroll-margin-top:71px}
+
 @media(min-width:761px) and (max-height:720px),(min-width:761px) and (max-width:1020px){.foot p,.card{font-size:15px;line-height:1.42}.foot .role{font-size:23px}.card h3{font-size:33px;margin:2px 0 8px}dl{margin:12px 0 14px}dl div{padding:5px 0;grid-template-columns:96px 1fr}dt{font-size:15px}.panel{inset:66px 0 76px}.btn{padding:0 18px}}
 @media(max-width:1020px){.shelf ol{display:none}#count{display:block;flex:1;text-align:center}}
 @media(max-width:760px){
@@ -124,7 +122,6 @@ footer a{display:inline-flex;align-items:center;min-height:44px}footer span{marg
  fieldset{grid-template-columns:1fr}.lg small{display:inline;margin-left:8px}.out{flex-direction:column}
  .jobs li{grid-template-columns:1fr}.jobs time{text-align:left;order:-1}
  .edu .w{grid-template-columns:1fr}.edu li{grid-template-columns:1fr auto}.edu li span{grid-column:1;grid-row:2}
- #about{grid-template-columns:1fr}#about img{min-height:0;max-height:120vw}
 }
 @media(max-width:420px){form .two{grid-template-columns:1fr;gap:0}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
@@ -133,7 +130,4 @@ footer a{display:inline-flex;align-items:center;min-height:44px}footer span{marg
 /* the portrait is always shown whole: 4:5, never cropped */
 #me{width:auto;height:min(100% - 72px,62.5vw);aspect-ratio:4/5;object-fit:contain;right:0;left:auto}
 .foot>div{width:calc(100% - min(50vw,80svh) + max(0px,(100vw - 1320px)/2))}
-#about{grid-template-columns:auto minmax(0,1fr)}
-#about img{width:min(46vw,680px);height:auto;min-height:0;max-height:none;aspect-ratio:4/5;object-fit:contain;align-self:center}
-.bio{padding-block:clamp(36px,5vh,64px)}
-@media(max-width:760px){#me{top:60px;right:auto;left:50%;transform:translateX(-50%);height:min(125vw,100svh - 312px)}.foot>div{width:100%}.foot .role{font-size:19px}.foot p:not(.role){display:none}#about{grid-template-columns:1fr}#about img{width:100%}}
+@media(max-width:760px){#me{top:60px;right:auto;left:50%;transform:translateX(-50%);height:min(125vw,100svh - 312px)}.foot>div{width:100%}.foot .role{font-size:19px}.foot p:not(.role){display:none}.bio{grid-template-columns:1fr}}

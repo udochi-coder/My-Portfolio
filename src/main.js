@@ -15,7 +15,7 @@ const panels=$$('.panel'),shelf=$$('.shelf ol button'),head=$('header');
 function read(){
  const mid=innerHeight*.5,r=k=>sec[k].getBoundingClientRect();let s='top',i=cur<0?0:cur;
  const p=r('projects');
- if(p.top<mid)s='projects';if(r('blend').top<mid)s='blend';if(r('experience').top<mid)s='solid';if(r('contact').top<mid)s='contact';
+ if(p.top<mid)s='projects';if(r('blend').top<mid)s='blend';if(r('experience').top<mid)s='solid';if(r('contact').top<innerHeight)s='contact';
  if(s==='projects'||s==='top'){const t=-p.top/(p.height-innerHeight);i=Math.max(0,Math.min(N-1,Math.floor(Math.max(0,t)*N)))}
  if(s==='blend')i=N-1;
  const ex=r('experience').top<36,ct=r('contact').top<36;const bx=ex&&!ct;head.classList.toggle('on-wine',bx);head.classList.toggle('on-bg',!bx&&(p.top>36||r('blend').top<-30&&!ex||r('contact').top<-30));
