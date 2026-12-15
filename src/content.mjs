@@ -5,6 +5,9 @@ export const projects=[
 {id:'manharrtan',t:'Manharrtan Capital',k:'Client project, live in production',y:'2026',bg:'#24485a',ink:'#f3f1ea',juice:'#5fb4d6',cover:'manharrtan',wide:1,
  s:'The production website and loan application platform for a Lagos finance firm, built end to end in a one-month contract: role-based admin, encrypted fields, private S3 storage for applicant IDs, and AWS behind Nginx.',
  top:['Next.js','TypeScript'],heart:['Django REST'],base:['PostgreSQL','Docker','AWS'],url:'https://manharrtancapital.com',alt:'Manharrtan Capital homepage: “Bridge the gap in your cash flow”'},
+{id:'scentified-3d',t:'Scentified 3D',k:'Perfume store concept, live',y:'2026',bg:'#0b5a3a',ink:'#f6ecdc',juice:'#d9a94f',cover:'scentified-3d',wide:1,
+ s:'A 3D storefront concept for Scentified, a luxury perfume retailer. Nine fragrances come as glass bottles you can turn and spray, a finder matches scents to your taste, and the bag writes the order for WhatsApp.',
+ top:['Three.js','JavaScript'],heart:[],base:['Vercel'],url:'https://scentified-3d.vercel.app/',alt:'Scentified 3D store: a glass perfume bottle standing inside the word “scentified” on a green background'},
 {id:'jhayne-store',t:'Jhayne Store',k:'Hair e-commerce store, live',y:'2026',bg:'#6b2c3e',ink:'#ffece6',juice:'#f08a6c',cover:'jhayne-store',wide:1,
  s:'Wigs and hair bundles, sold through WhatsApp. Shoppers choose a length and fill a bag, then the order opens in the shop’s chat already written out and is saved for the owner to track.',
  top:['JavaScript'],heart:['Django'],base:['PostgreSQL','Supabase','Vercel'],url:'https://jhayne-store.vercel.app/',alt:'Jhayne Store homepage: “Wigs and bundles, cut to the length you want”'},
@@ -31,7 +34,7 @@ export const hero={bg:'#140b24',ink:'#f5efff',juice:'#4b1fa6'};
 export const hello={bg:'#b794f6',ink:'#1a0f2e'};
 export const blend={bg:'#f6c3cf',ink:'#1a0f2e'};
 export const tools=[
- ['Interface','What people see',[['React','#4cc3e8'],['TypeScript','#3f74d1'],['JavaScript','#f0c52e'],['Next.js','#5a5560'],['Redux','#8a55d6']]],
+ ['Interface','What people see',[['React','#4cc3e8'],['TypeScript','#3f74d1'],['JavaScript','#f0c52e'],['Next.js','#5a5560'],['Redux','#8a55d6'],['Three.js','#2fae7a']]],
  ['Logic','APIs and rules',[['Django','#1f7a52'],['Python','#3d7ab8'],['Go','#27b5cf'],['REST APIs','#ef6a3a'],['FastAPI','#12a08a'],['Flask','#a7978c']]],
  ['Data','Storage and hosting',[['PostgreSQL','#36619a'],['Supabase','#3bc489'],['Firebase','#f59a1c'],['Docker','#2f8fe6'],['AWS','#e8862a'],['Cloudflare Workers','#f0642f'],['Vercel','#4a3540']]]];
 export const exp=[

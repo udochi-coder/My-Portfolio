@@ -78,6 +78,20 @@ export const projects = [
     repo: ''
   },
   {
+    id: 'scentified-3d',
+    title: 'Scentified 3D',
+    kind: 'Perfume store concept, live',
+    year: '2026',
+    summary:
+      'A 3D storefront concept for Scentified, a luxury perfume retailer. Nine fragrances appear as glass bottles that turn and spray, a scent finder matches perfumes to taste, and the shopping bag writes the order for WhatsApp.',
+    stack: ['Three.js', 'JavaScript', 'Vercel'],
+    shot: 'Scentified 3D store with a glass perfume bottle standing inside the word “scentified”',
+    cover: '/work/scentified-3d-cover.webp',
+    shape: 'wide',
+    live: 'https://scentified-3d.vercel.app/',
+    repo: ''
+  },
+  {
     id: 'jhayne-store',
     title: 'Jhayne Store',
     kind: 'Hair e-commerce store, live',

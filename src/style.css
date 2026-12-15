@@ -38,7 +38,7 @@ header.on-wine{color:var(--blush);background:rgb(26 15 46/.985)}header.on-bg{bac
 #play{background:none;border:0;border-bottom:1px solid;color:inherit;font:600 15px/1 Hanken,sans-serif;padding:0;height:44px;border-color:transparent;text-decoration:underline;text-underline-offset:5px;cursor:pointer}
 html:not(.gl) #play{display:none}
 
-#projects{height:calc(9*85vh + 100svh)}
+#projects{height:calc(10*85vh + 100svh)}
 .stage{position:sticky;top:0;height:100svh;min-height:540px;overflow:hidden;touch-action:pan-y}
 .stage.drag{cursor:grabbing}
 .panel{position:absolute;inset:72px 0 84px;display:flex;align-items:center;visibility:hidden;opacity:0;transition:opacity .25s,visibility 0s .25s}
@@ -107,7 +107,7 @@ footer a{display:inline-flex;align-items:center;min-height:44px}footer span{marg
 
 
 @media(min-width:761px) and (max-height:720px),(min-width:761px) and (max-width:1020px){.foot p,.card{font-size:15px;line-height:1.42}.foot .role{font-size:23px}.card h3{font-size:33px;margin:2px 0 8px}dl{margin:12px 0 14px}dl div{padding:5px 0;grid-template-columns:96px 1fr}dt{font-size:15px}.panel{inset:66px 0 76px}.btn{padding:0 18px}}
-@media(max-width:1020px){.shelf ol{display:none}#count{display:block;flex:1;text-align:center}}
+@media(max-width:1180px){.shelf ol{display:none}#count{display:block;flex:1;text-align:center}}
 @media(max-width:760px){
  header .w{height:60px}header b{font-size:17px}nav{font-size:14px;gap:12px}nav .x{display:none}
  #top h1{top:calc(60px + 46svh);left:18px;right:18px;font-size:15vw}#me{left:0;width:100%;top:60px;height:min(46svh,118vw);object-position:50% 14%}.foot>div{width:100%;padding:0}#play{display:none}
