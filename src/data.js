@@ -92,6 +92,34 @@ export const projects = [
     repo: ''
   },
   {
+    id: 'jhaypee-homes',
+    title: 'Jhaypee Homes',
+    kind: 'Real estate platform, live',
+    year: '2026',
+    summary:
+      'A Lagos property site for buying, renting and booking shortlets. Filters update the listings and a synced map instantly, each home has a photo viewer and a cost calculator (mortgage, move-in costs or stay price), and visitors book inspections online, saved for agents with a WhatsApp follow-up. Django and PostgreSQL on Supabase, with Leaflet maps, light and dark themes, and deployment on Vercel.',
+    stack: ['Django', 'PostgreSQL', 'Supabase', 'Leaflet', 'JavaScript', 'Vercel'],
+    shot: 'Jhaypee Homes homepage: the headline “Find a Lagos home that fits how you live” and a home search panel over a photo of a modern house at dusk',
+    cover: '/work/jhaypee-homes-cover.webp',
+    shape: 'wide',
+    live: 'https://jhaypee-realestate.vercel.app/',
+    repo: ''
+  },
+  {
+    id: 'jhay-energy',
+    title: 'Jhay Energy',
+    kind: 'Oil and gas company site, live',
+    year: '2026',
+    summary:
+      'A corporate site for an oil and gas producer in the Niger Delta. An interactive operations map lets visitors filter fields, the gas plant, terminal and pipeline and open details for each, a production chart switches between oil and gas, and the careers section takes applications that land in the admin under each role. Django and PostgreSQL on Supabase, deployed on Vercel.',
+    stack: ['Django', 'PostgreSQL', 'Supabase', 'Leaflet', 'SVG charts', 'Vercel'],
+    shot: 'Jhay Energy homepage: the headline “Oil and gas from the Niger Delta, produced safely and delivered on schedule” beside a photo of an offshore platform',
+    cover: '/work/jhay-energy-cover.webp',
+    shape: 'wide',
+    live: 'https://jhay-oilandgas.vercel.app/',
+    repo: ''
+  },
+  {
     id: 'result-portal',
     title: 'Result Portal',
     kind: 'Academic results platform',
