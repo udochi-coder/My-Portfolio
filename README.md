@@ -1,51 +1,23 @@
-# Peace Udochi — Portfolio
+# Peace Udochi, portfolio
 
-Dark, editorial portfolio for a software engineer, built with React + Vite and prerendered to static HTML at build time. No UI libraries; fonts (Archivo, Geist) are self-hosted through npm.
+A 3D portfolio built with Three.js and plain HTML and CSS. `npm run build` writes the finished site to `dist/`, with all text in the HTML so search engines can read it.
 
-## Sections
+## Edit it
 
-- **Profile card** (sticky on desktop): photo, name, title, email (copyable), GitHub, LinkedIn, CV and a "Let's work together" button.
-- **Hero:** oversized two-tone "Software Engineer" heading, intro and project facts.
-- **Selected projects:** large previews, descriptions, technologies, live and GitHub links, plus smaller builds.
-- **Experience:** timeline from the CV, earlier career and education.
-- **Tools & technologies:** monogram tiles (no brand logos) and a list of other tools.
-- **About** and **Contact** (working form plus email, LinkedIn and GitHub).
-- A floating dock navigation highlights the section on screen.
+- `src/content.mjs`: projects, experience, education, the stack picker and section colours shown on the page.
+- `src/data.js`: the same facts for search engines (structured data) and the Google verification code. Update both files when a project changes.
+- `build.mjs`: the page's HTML, including the intro, About and contact text.
+- `src/style.css`: styles. `src/main.js` and `src/parts.js`: the 3D scene.
+- `src/hero.webp`: the portrait on the first page. Screenshots live in `public/work/`.
 
-## Editing content
+The contact form sends through Web3Forms. Its public key is in `src/main.js`. If sending fails, visitors get a ready-written Gmail message.
 
-Everything lives in **`src/data.js`**: profile, intro, projects, experience, education and tools.
-
-- **Add a project (e.g. Campus Haven):** put a screenshot in `public/work/` (phone screenshots work best at 900 × 1200), then copy a project block in `src/data.js` and fill in the real details.
-- **GitHub links:** paste a repo URL into a project's `repo` field and a "GitHub" link appears.
-- **Photo:** `public/me/`. The originals are cropped and compressed only; the photo isn't otherwise edited.
-
-## Contact form
-
-The form sends messages through [Web3Forms](https://web3forms.com). Get a free access key at web3forms.com (enter your email; the key arrives by email) and paste it into `site.web3formsKey` in `src/data.js`. The key is meant to be public: it only allows sending messages to you. Until a key is set, submitting the form opens a pre-filled Gmail message instead. If sending fails, visitors are shown your email address.
-
-## SEO and AI discoverability
-
-- `npm run build` prerenders the whole page, so names, projects, skills and experience are in the initial HTML. React then hydrates it.
-- `scripts/prerender.mjs` also injects JSON-LD (`Person`, `WebSite`, `ProfilePage` and an `ItemList` of projects) generated from `src/data.js`, and updates the sitemap's `<lastmod>`.
-- Title, description, canonical, Open Graph and X/Twitter tags are in `index.html`. The sharing image is `public/og.jpg`.
-- `public/robots.txt` allows search engines and AI search crawlers (OAI-SearchBot, ChatGPT-User, PerplexityBot, Perplexity-User, Claude-SearchBot, Claude-User). Model-training crawlers (GPTBot, ClaudeBot, Google-Extended) are also allowed; change their lines to `Disallow: /` to opt out of training without affecting search. Allowing a crawler doesn't guarantee indexing.
-- **Google Search Console:** add the site as a URL-prefix property, choose "HTML tag", paste only the `content` value into `site.googleSiteVerification` in `src/data.js`, push, then click Verify. Then submit `/sitemap.xml`.
-
-If the domain changes, update it in `src/data.js`, `index.html`, `public/robots.txt` and `public/sitemap.xml`.
-
-## Run locally
+## Run it
 
 ```bash
 npm install
-npm run dev
-```
-
-## Build and deploy
-
-```bash
-npm run build     # vite build → SSR bundle → prerender into dist/
+npm run build
 npm run preview
 ```
 
-Vercel reads `vercel.json` (Vite, `npm run build`, output `dist`). No environment variables are needed. Keep browser-only code (`window`, `document`) inside `useEffect` or event handlers so prerendering keeps working.
+Vercel uses `vercel.json` and builds on every push. `/version.json` shows which commit is live.

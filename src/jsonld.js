@@ -1,12 +1,5 @@
-import React from 'react';
-import { renderToString } from 'react-dom/server';
-import App from './App.jsx';
+// Structured data for search engines, used by build.mjs.
 import { site, profile, projects, moreWork, experience, education, tools, alsoUse } from './data.js';
-
-// Used only at build time by scripts/prerender.mjs.
-export function render() {
-  return renderToString(<App />);
-}
 
 const abs = (path) => new URL(path, site.url).href;
 
