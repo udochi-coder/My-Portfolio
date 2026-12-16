@@ -32,3 +32,7 @@ The email address is not stored in the code. `scripts/contact.mjs` runs after th
 Without it, the page still shows LinkedIn, GitHub, the CV and the contact form.
 
 The 3D "House of Work" version of this site is kept on the `house-of-work` branch.
+
+## Link in bio
+
+`public/links.html` is a standalone link-in-bio page, served at `/links`. Edit the links there; the email row is added by `scripts/contact.mjs` from `CONTACT_EMAIL`.
