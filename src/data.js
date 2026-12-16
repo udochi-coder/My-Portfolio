@@ -120,6 +120,20 @@ export const projects = [
     repo: ''
   },
   {
+    id: 'lumen-pharmacy',
+    title: 'Lumen Pharmacy',
+    kind: 'Pharmacy store concept, live',
+    year: '2026',
+    summary:
+      'A 3D online pharmacy concept. Sixteen medicines are live 3D models generated in code, with no photos or model files: bottle caps twist off and tablets spill out with simple physics, blister packs slide out of their boxes and pop, syrups pour into a measuring cup and creams squeeze from the tube. Category browsing, search, a basket and a demo checkout complete the store.',
+    stack: ['React', 'Three.js', 'React Three Fiber', 'Vite', 'Vercel'],
+    shot: 'Lumen Pharmacy homepage with the headline “See your medicine before it arrives” beside floating 3D medicine bottles, a blister box and a cream tube',
+    cover: '/work/lumen-pharmacy-cover.webp',
+    shape: 'wide',
+    live: 'https://lumen-pharmacy-seven.vercel.app',
+    repo: ''
+  },
+  {
     id: 'jhayne-store',
     title: 'Jhayne Store',
     kind: 'Hair e-commerce store, live',
