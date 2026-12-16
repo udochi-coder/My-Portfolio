@@ -44,9 +44,9 @@ export const profile = {
 export const moreWork = [
   {
     title: 'Student Management API',
-    text: 'The same student records API built twice, in Flask and in FastAPI: CRUD for students, courses and enrolments, request validation and structured errors.',
-    stack: ['Python', 'Flask', 'FastAPI'],
-    live: ''
+    text: 'A FastAPI and MongoDB service for students, courses, enrolments and grades: layered routes, services and Pydantic models, uniqueness enforced by database indexes, clear 400/404/422 errors, and 12 tests run in CI.',
+    stack: ['Python', 'FastAPI', 'MongoDB', 'Pydantic', 'pytest'],
+    live: 'https://github.com/udochi-coder/Student-Management-Service'
   }
 ];
 
@@ -71,7 +71,7 @@ export const experience = [
     org: 'Manharrtan Capital',
     meta: 'Contract',
     years: '2026',
-    text: 'Built and shipped the firm’s production website and loan application platform end to end in one month: Next.js, Django REST and PostgreSQL, encrypted applicant data, private S3 storage for ID documents, a role-based staff admin, and Docker on AWS behind Nginx.'
+    text: 'Built and shipped the firm’s production website and loan application platform end to end in one month: Next.js, Django REST and PostgreSQL, field-level encryption for NIN, BVN and account numbers, ID documents in a private S3 bucket, an audited approval workflow with role-based access, 16 tests, and Docker on AWS (EC2, RDS, S3) behind Nginx.'
   },
   {
     role: 'Full-Stack Python Instructor',

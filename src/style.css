@@ -155,3 +155,20 @@ form p a{font-weight:600}
 @media(max-width:760px) and (max-height:700px){.acts .btn{min-height:44px;padding:0 14px}}
 @media(max-width:760px){.foot p.avail{display:block;font-size:14px;margin:0 0 4px}}
 @media(max-width:400px){header b{font-size:15px}nav{font-size:13px;gap:10px}}
+/* code links, architecture diagram, repo list */
+.acts .code{display:inline-flex;align-items:center;min-height:48px;font-weight:600;text-decoration:underline;text-underline-offset:5px}
+.case .acts{margin-top:14px}.case .acts .btn{margin-top:0}
+.flow{margin:18px 0 4px;padding:16px;border:1px solid #efe6ff40;border-radius:10px}
+.flow svg{display:block;width:100%;height:auto}
+.flow .bx rect{fill:#2a1b45;stroke:#b794f6;stroke-width:1.2}
+.flow text{fill:#f3edff;font:600 13px Hanken,sans-serif;text-anchor:middle}
+.flow text.s{font-weight:400;font-size:11px;fill:#cdbff0}
+.flow .ln path{fill:none;stroke:#b794f6;stroke-width:1.4}
+.flow .lb text{font-size:11px;font-weight:500;fill:#b794f6}
+.flow figcaption{margin-top:10px;font-size:14px;color:#cdbff0}
+.repos{border-top:1px solid #efe6ff40;padding-top:clamp(28px,4vh,44px);display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:12px clamp(32px,5vw,80px)}
+.repos h3{font-size:clamp(24px,2.2vw,32px)}.repos p{grid-column:1;color:#d9ccf5;font-size:15px}
+.repos ul{grid-column:2;grid-row:1/span 2}
+.repos li{display:grid;grid-template-columns:220px 1fr;gap:12px;padding:12px 0;border-bottom:1px solid #efe6ff26}
+.repos a{font-weight:650;text-underline-offset:4px}.repos span{color:#d9ccf5}
+@media(max-width:760px){.repos{grid-template-columns:1fr}.repos ul{grid-column:1;grid-row:auto}.repos li{grid-template-columns:1fr;gap:2px}.flow{padding:8px;overflow-x:auto}.flow svg{min-width:560px}}
