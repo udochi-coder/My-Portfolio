@@ -5,12 +5,13 @@ import fontData from './font.json';
 import {toCreasedNormals} from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import {rr,ex,smooth,lacq,metal} from './parts.js';
 import c0 from 'covers/oyawork-full.webp';import c1 from 'covers/manharrtan-cover.webp';import cs from 'covers/scentified-3d-cover.webp';import cd from 'covers/dye-lab-3d-cover.webp';import ci from 'covers/irisi-cover.webp';import cl from 'covers/lumen-pharmacy-cover.webp';import c2 from 'covers/jhayne-store-cover.webp';import c3 from 'covers/jhaypee-homes-cover.webp';import c4 from 'covers/jhay-energy-cover.webp';import c5 from 'covers/result-portal-full.webp';import c6 from 'covers/fooddash-full.webp';import c8 from 'covers/ecommerce-full.webp';
-const covers=[c0,c1,cs,cd,ci,cl,c2,c3,c4,c5,c6,null,c8];
+const coverById={oyawork:c0,manharrtan:c1,'scentified-3d':cs,'dye-lab-3d':cd,irisi:ci,'lumen-pharmacy':cl,'jhayne-store':c2,'jhaypee-homes':c3,'jhay-energy':c4,'result-portal':c5,fooddash:c6,peacestore:c8};
+const covers=projects.map(p=>coverById[p.id]||null);
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],root=document.documentElement;
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const N=projects.length;let cur=-1,stage='',onStage=()=>{},onBlend=()=>{};
 /* ---------- page ---------- */
-const sec={top:$('#top'),projects:$('#projects'),blend:$('#stack'),experience:$('#experience'),contact:$('#contact')};
+const sec={top:$('#top'),projects:$('#projects'),blend:$('#stack'),experience:$('#cases'),contact:$('#contact')};
 const panels=$$('.panel'),shelf=$$('.shelf ol button'),head=$('header');
 function read(){
  const mid=innerHeight*.5,r=k=>sec[k].getBoundingClientRect();let s='top',i=cur<0?0:cur;

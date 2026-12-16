@@ -4,8 +4,8 @@ A 3D portfolio built with Three.js and plain HTML and CSS. `npm run build` write
 
 ## Edit it
 
-- `src/content.mjs`: projects, experience, education, the stack picker and section colours shown on the page.
-- `src/data.js`: the same facts for search engines (structured data) and the Google verification code. Update both files when a project changes.
+- `src/content.mjs`: projects, case studies, experience, education, the stack picker and section colours. Structured data for search engines reads projects from here too.
+- `src/data.js`: profile, experience and education for search engines (structured data), and the Google verification code.
 - `build.mjs`: the page's HTML, including the intro, About and contact text.
 - `src/style.css`: styles. `src/main.js` and `src/parts.js`: the 3D scene.
 - `src/hero.webp`: the portrait on the first page. Screenshots live in `public/work/`.

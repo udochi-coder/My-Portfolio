@@ -1,5 +1,16 @@
 // Structured data for search engines, used by build.mjs.
-import { site, profile, projects, moreWork, experience, education, tools, alsoUse } from './data.js';
+import { site, profile, moreWork, experience, education, tools, alsoUse } from './data.js';
+import { projects as cards } from './content.mjs';
+
+const projects = cards.map((p) => ({
+  title: p.t,
+  summary: p.s,
+  year: p.y,
+  live: p.url,
+  repo: p.repo || '',
+  cover: p.cover ? `/work/${p.cover}-cover.webp` : null,
+  stack: [...p.top, ...p.heart, ...p.base]
+}));
 
 const abs = (path) => new URL(path, site.url).href;
 
