@@ -92,6 +92,20 @@ export const projects = [
     repo: ''
   },
   {
+    id: 'dye-lab-3d',
+    title: 'Dye Lab 3D',
+    kind: 'Fashion store concept, live',
+    year: '2026',
+    summary:
+      'A 3D concept for Dye Lab, the Lagos label known for its hand-dyed agbadas. A 3D model wears seven outfits in cloth that moves as you turn her, and visitors can draw their own wax print and see her wear it.',
+    stack: ['Three.js', 'JavaScript', 'Vercel'],
+    shot: 'Dye Lab 3D concept with a 3D model in a golden yellow agbada',
+    cover: '/work/dye-lab-3d-cover.webp',
+    shape: 'wide',
+    live: 'https://dyelab-3d.vercel.app/',
+    repo: ''
+  },
+  {
     id: 'jhayne-store',
     title: 'Jhayne Store',
     kind: 'Hair e-commerce store, live',
