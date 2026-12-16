@@ -4,7 +4,7 @@
   "version": "3.0.0",
   "type": "module",
   "scripts": {
-    "build": "node build.mjs",
+    "build": "node build.mjs && node scripts/contact.mjs",
     "preview": "npm run build && npx serve dist"
   },
   "dependencies": {

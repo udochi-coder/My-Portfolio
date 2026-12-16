@@ -27,7 +27,7 @@ export function jsonLd() {
       description: `${profile.intro} ${profile.introMore}`,
       url: `${site.url}/`,
       image: abs(profile.photo.square),
-      email: `mailto:${profile.email}`,
+      ...(profile.email ? { email: `mailto:${profile.email}` } : {}),
       address: { '@type': 'PostalAddress', addressLocality: 'Lagos', addressCountry: 'NG' },
       sameAs: [profile.github, profile.linkedin],
       knowsAbout: [...tools.map((t) => t.name), ...alsoUse],

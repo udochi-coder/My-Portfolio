@@ -20,7 +20,7 @@ export const profile = {
   title: 'Software Engineer',
   specialty: 'Backend & Full-Stack Engineer',
   location: 'Lagos, Nigeria',
-  email: 'ashiegbuudochi@gmail.com',
+  // The contact address is not stored in the code: scripts/contact.mjs adds it from CONTACT_EMAIL at build time.
   github: 'https://github.com/udochi-coder',
   linkedin: 'https://www.linkedin.com/in/udochi-peace',
   cv: '/Peace-Udochi-CV.pdf',
