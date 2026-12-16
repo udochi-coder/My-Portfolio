@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://peace-udochi-portfolio.vercel.app/</loc>
-    <lastmod>2026-11-10</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
     <image:image><image:loc>https://peace-udochi-portfolio.vercel.app/me/peace-udochi.jpg</image:loc></image:image>
@@ -16,5 +16,6 @@
     <image:image><image:loc>https://peace-udochi-portfolio.vercel.app/work/jhay-energy-cover.webp</image:loc></image:image>
     <image:image><image:loc>https://peace-udochi-portfolio.vercel.app/work/scentified-3d-cover.webp</image:loc></image:image>
     <image:image><image:loc>https://peace-udochi-portfolio.vercel.app/work/dye-lab-3d-cover.webp</image:loc></image:image>
+    <image:image><image:loc>https://peace-udochi-portfolio.vercel.app/work/irisi-cover.webp</image:loc></image:image>
   </url>
 </urlset>

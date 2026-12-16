@@ -106,6 +106,20 @@ export const projects = [
     repo: ''
   },
   {
+    id: 'irisi',
+    title: 'Ìrísí',
+    kind: 'Wig store concept, live',
+    year: '2026',
+    summary:
+      'A store for an original Lagos wig brand, built around one idea: the wig changes, the model doesn’t. Every wig is shown on one model whose face is the same photograph in every picture. Each wig drops onto her bare wig cap, colour swatches cut from real hair recolour only the wig, and shoppers compare hairlines side by side, take a four-question wig finder, price a wig by length, lace and density, and check out in a demo. Next.js on Vercel.',
+    stack: ['Next.js', 'React', 'Vercel'],
+    shot: 'Ìrísí wig store homepage with the headline “The wig changes. She doesn’t.”, a menu of six wigs, and the model wearing a long copper body-wave wig',
+    cover: '/work/irisi-cover.webp',
+    shape: 'wide',
+    live: 'https://hair-brand-3d.vercel.app/',
+    repo: ''
+  },
+  {
     id: 'jhayne-store',
     title: 'Jhayne Store',
     kind: 'Hair e-commerce store, live',
