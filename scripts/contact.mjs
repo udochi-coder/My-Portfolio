@@ -4,11 +4,11 @@ import fs from 'fs';
 const to=(process.env.CONTACT_EMAIL||'').trim();
 const file='dist/index.html';
 let html=fs.readFileSync(file,'utf8');
-if(!to){console.warn('CONTACT_EMAIL is not set: the page will show LinkedIn, GitHub and the form, but no email address.');process.exit(0)}
+if(!to){console.warn('CONTACT_EMAIL is not set: the page will show LinkedIn, GitHub, the CV and the form, but no email address.');process.exit(0)}
 const safe=to.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const link=`<a href="mailto:${safe}">${safe}</a>`;
 html=html
- .replace('<p class="mail" data-contact="big" hidden></p>',`<p class="mail"><a href="mailto:${safe}">${safe}</a></p>`)
- .replace('<span data-contact="foot" hidden></span>',`<a href="mailto:${safe}">${safe}</a>`)
- .replace('<body>',`<body data-email="${safe}">`);
+ .replace('<span data-contact="inline" hidden></span>',` or email ${link}`)
+ .replace('<span data-contact="foot" hidden></span>',link);
 fs.writeFileSync(file,html);
 console.log('contact email added');
