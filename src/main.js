@@ -33,6 +33,8 @@ $('#form').onsubmit=async e=>{e.preventDefault();const f=e.target,d=Object.fromE
 const glOK=(()=>{try{const c=document.createElement('canvas');return !!(window.WebGL2RenderingContext&&c.getContext('webgl2'))||!!c.getContext('webgl')}catch{return false}})();
 const viewBtn=$('#view');
 if(glOK){viewBtn.hidden=false;viewBtn.onclick=()=>{store.set('house-view',body.classList.contains('house')?'flat':'3d');location.reload()}}
+/* in the 2D index, buttons that name a room jump to it (links already do) */
+document.addEventListener('click',e=>{const el=e.target.closest('button[data-go]');if(el&&body.classList.contains('flat')){const id=el.dataset.go;if(document.getElementById(id))location.hash=id}});
 if(!(glOK&&root.classList.contains('want3d'))){body.classList.add('flat');viewBtn.textContent='3D house'}
 else house();
 

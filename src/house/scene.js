@@ -75,7 +75,7 @@ export function createHouse({canvas,projects,floors,exp,reduced,mobile,onProgres
     want(`/assets/${p.cover}.webp`,im=>{const nt=new T.Texture(im);nt.colorSpace=T.SRGBColorSpace;nt.anisotropy=4;nt.needsUpdate=true;feat.screen.material.map=nt;feat.screen.material.needsUpdate=true})}
    g.add(feat);const pl=plaque(p.room,p.t);pl.position.set(0,p.shot?2.92:(r.attic?3.05:2.95),-D/2+.17);if(p.shot)pl.position.z=-D/2+.17;g.add(pl)}
   else if(r.kind==='foyer'){
-   feat=frame(1.5,1.875,blankTex('#3b2463'),'#c9a14a');feat.position.set(0,1.72,-D/2+.22);
+   feat=frame(1.4,1.75,blankTex('#3b2463'),'#c9a14a');feat.position.set(0,1.62,-D/2+.22);
    want('/assets/hero.webp',im=>{const nt=new T.Texture(im);nt.colorSpace=T.SRGBColorSpace;nt.needsUpdate=true;feat.screen.material.map=nt;feat.screen.material.needsUpdate=true});
    const dir=ctex(800,1000,(x,w,h)=>{x.fillStyle='#160d26';x.fillRect(0,0,w,h);x.strokeStyle='#c9a14a';x.lineWidth=8;x.strokeRect(14,14,w-28,h-28);x.fillStyle='#c9a14a';x.font='800 54px Archivo,Arial';x.textAlign='center';x.fillText('DIRECTORY',w/2,92);
     let y=150;for(const f of floors){x.fillStyle='#b794f6';x.font='700 30px Archivo,Arial';x.textAlign='left';x.fillText(f.name.toUpperCase(),50,y);y+=40;x.fillStyle='#f5efff';x.font='500 30px Hanken,Arial';for(const id of f.rooms){x.fillText(byId[id].t,70,y);x.textAlign='right';x.fillStyle='#cdbff0';x.fillText(byId[id].room.replace('The ',''),w-50,y);x.textAlign='left';x.fillStyle='#f5efff';y+=36}y+=14}
@@ -120,13 +120,14 @@ export function createHouse({canvas,projects,floors,exp,reduced,mobile,onProgres
  const isl=cyl(17,7,6,'#2c1a47',0,-6-SLAB,1.5,{r:.95},64);isl.castShadow=false;S.add(isl);
  const lawn=cyl(17,17,.05,'#3d2766',0,-SLAB,1.5,{r:.95},64);lawn.castShadow=false;S.add(lawn);
  for(let i=0;i<7;i++)S.add(box(1.3,.04,.9,'#cdbff0',((i*53)%3-1)*.12,-SLAB+.02,D/2+1.1+i*1.15,{r:.8}));
- for(const s of [-1,1]){S.add(cyl(.05,.05,1.9,'#1a0f2e',s*1.6,-SLAB,D/2+3.4));S.add(sph(.18,'#ffe2a6',s*1.6,1.82-SLAB,D/2+3.4,{e:'#ffcf8a',ei:2.4}));
+ const outdoor=new T.Group();S.add(outdoor);
+ for(const s of [-1,1]){outdoor.add(cyl(.05,.05,1.9,'#1a0f2e',s*1.6,-SLAB,D/2+3.4));outdoor.add(sph(.18,'#ffe2a6',s*1.6,1.82-SLAB,D/2+3.4,{e:'#ffcf8a',ei:2.4}));
   const tx=s*14.2;S.add(cyl(.14,.2,1.6,'#3a2440',tx,-SLAB,3.2));S.add(sph(1.3,'#5b3a8c',tx,2.4-SLAB,3.2,{r:.95}));S.add(sph(.9,'#6c48a3',tx+s*.5,3.2-SLAB,3.6,{r:.95}))}
  const F=new Font(fontData);const face=lacq('#fff6ee',.3),side=lacq('#7a35f0',.35);face.emissive=new T.Color('#fff0e6');face.emissiveIntensity=.28;side.emissive=new T.Color('#5a1fd0');side.emissiveIntensity=.3;
  const glyphs=(word,size,depth)=>{const g=new T.Group();let x=0;for(const ch of word){const geo=new T.ExtrudeGeometry(F.generateShapes(ch,size),{depth,bevelEnabled:true,bevelSize:size*.018,bevelOffset:-size*.018,bevelThickness:size*.022,bevelSegments:3,curveSegments:10});toCreasedNormals(geo,.5);
    {const c=geo.groups[0],P=geo.attributes.position,Q=geo.attributes.normal;for(let i=c.start;i<c.start+c.count;i++)Q.setXYZ(i,0,0,P.getZ(i)>depth/2?1:-1)}
    geo.computeBoundingBox();const b=geo.boundingBox,w=b.max.x-b.min.x;geo.translate(-b.min.x,-b.min.y,-depth/2);const m=new T.Mesh(geo,[face,side]);m.castShadow=m.receiveShadow=true;m.position.x=x;x+=w+size*.07;g.add(m)}g.w=x-size*.07;return g};
- {const a=glyphs('PEACE',1.45,.5),b=glyphs('UDOCHI',1.45,.5),gap=1.1,tw=a.w+gap+b.w;a.position.x=-tw/2;b.position.x=-tw/2+a.w+gap;const L=new T.Group();L.add(a,b);L.position.set(0,-SLAB,D/2+7.4);L.rotation.y=.12;S.add(L)}
+ {const a=glyphs('PEACE',1.45,.5),b=glyphs('UDOCHI',1.45,.5),gap=1.1,tw=a.w+gap+b.w;a.position.x=-tw/2;b.position.x=-tw/2+a.w+gap;const L=new T.Group();L.add(a,b);L.position.set(0,-SLAB,D/2+7.4);L.rotation.y=.12;outdoor.add(L)}
  {const mo=sph(3.2,'#ffe9c7',-30,34,-60,{e:'#ffe2b0',ei:1.6});mo.castShadow=false;S.add(mo);
   const n=mobile?260:520,pos=new Float32Array(n*3);for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,e=Math.random()*.9+.05,r=150;pos[i*3]=Math.cos(a)*Math.cos(e)*r;pos[i*3+1]=Math.sin(e)*r-10;pos[i*3+2]=-Math.abs(Math.sin(a)*Math.cos(e)*r)-20}
   const sg=new T.BufferGeometry();sg.setAttribute('position',new T.BufferAttribute(pos,3));S.add(new T.Points(sg,new T.PointsMaterial({color:'#f3ecff',size:.55,sizeAttenuation:true,transparent:true,opacity:.75})))}
@@ -144,7 +145,7 @@ export function createHouse({canvas,projects,floors,exp,reduced,mobile,onProgres
   const asp=vw/vh,Hv=Math.max(th*vh/frameRect.h,tw*vw/(frameRect.w*asp))/.94,d=Hv/(2*Math.tan(T.MathUtils.degToRad(FOV/2)));
   return {look,pos:look.clone().add(dir.normalize().multiplyScalar(d)),ox:vw/2-(frameRect.x+frameRect.w/2),oy:vh/2-(frameRect.y+frameRect.h/2)}}
  let dirty=4;const need=(n=2)=>{dirty=Math.max(dirty,n)};
- function go(id,{instant=false}={}){if(id!==state)focus=false;state=id;openAim=id==='outside'?0:1;orbit.ty=orbit.tp=0;
+ function go(id,{instant=false}={}){if(id!==state)focus=false;state=id;openAim=id==='outside'?0:1;outdoor.visible=id==='outside';orbit.ty=orbit.tp=0;
   const r=room[id];if(r){roomLight.position.set(r.cx,r.y0+r.h-.5,.9);roomLight.intensity=16}else roomLight.intensity=id==='outside'?0:8,roomLight.position.set(0,H*.6,1.5);
   const to=view(id);
   if(instant||reduced){cur.pos.copy(to.pos);cur.look.copy(to.look);cur.ox=to.ox;cur.oy=to.oy;tween=null;open=openAim;setFacades(open)}
@@ -163,11 +164,11 @@ export function createHouse({canvas,projects,floors,exp,reduced,mobile,onProgres
 
  /* ---------- loop ---------- */
  let last=performance.now(),running=true;
- function frameLoop(now){if(!running)return;requestAnimationFrame(frameLoop);const dt=Math.min(.05,(now-last)/1000);last=now;
+ function frameLoop(now){if(!running)return;requestAnimationFrame(frameLoop);const raw=Math.min(.25,(now-last)/1000),dt=Math.min(.05,raw);last=now;
   if(document.hidden)return;let moving=false;
-  if(tween){tween.t+=dt/tween.dur;const k=ease(Math.min(1,tween.t)),a=tween.from,b=tween.to;cur.pos.lerpVectors(a.pos,b.pos,k);cur.look.lerpVectors(a.look,b.look,k);cur.ox=a.ox+(b.ox-a.ox)*k;cur.oy=a.oy+(b.oy-a.oy)*k;
+  if(tween){tween.t+=raw/tween.dur;const k=ease(Math.min(1,tween.t)),a=tween.from,b=tween.to;cur.pos.lerpVectors(a.pos,b.pos,k);cur.look.lerpVectors(a.look,b.look,k);cur.ox=a.ox+(b.ox-a.ox)*k;cur.oy=a.oy+(b.oy-a.oy)*k;
    const bump=Math.sin(Math.PI*k)*tween.bump;cur.pos.z+=bump;cur.pos.y+=bump*.25;if(tween.t>=1)tween=null;moving=true}
-  if(Math.abs(openAim-open)>.0005){open+=Math.sign(openAim-open)*Math.min(Math.abs(openAim-open),dt/1.6);setFacades(open);moving=true}
+  if(Math.abs(openAim-open)>.0005){open+=Math.sign(openAim-open)*Math.min(Math.abs(openAim-open),raw/1.6);setFacades(open);moving=true}
   const ke=1-Math.exp(-dt*6);for(const [o,a,b] of [[orbit,'yaw','ty'],[orbit,'pitch','tp'],[par,'x','tx'],[par,'y','ty']]){const d=o[b]-o[a];if(Math.abs(d)>1e-4){o[a]+=d*ke;moving=true}}
   if(!moving&&dirty<=0)return;dirty--;
   const off=cur.pos.clone().sub(cur.look),yaw=orbit.yaw+par.x*.04,pitch=orbit.pitch+par.y*.025;off.applyAxisAngle(V(0,1,0),yaw);const right=V().crossVectors(off,V(0,1,0)).normalize();off.applyAxisAngle(right,pitch);

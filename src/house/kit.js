@@ -61,9 +61,9 @@ const shelf=(g,x,z,w,h,c,rows=4,depth=.4)=>{const s=new T.Group();s.add(box(w,.0
 /* ---------- room kits ---------- */
 // Each kit decorates a room group. `t` carries the room's colours. The back-wall centre (|x|<1.8, y>0.9) is kept free for the featured screen.
 export const kits={
- vault(g,t){const ring=new T.Mesh(new T.TorusGeometry(.78,.09,12,40),mat('#c9a14a',{m:.9,r:.28}));ring.position.set(-2.1,1.45,-D/2+.22);g.add(ring);
-  const door=cyl(.72,.72,.16,'#3a4a55',0,0,0,{m:.7,r:.35},40);door.rotation.x=Math.PI/2;door.position.set(-2.1,1.45,-D/2+.2);g.add(door);
-  for(let i=0;i<3;i++){const s=box(.06,.9,.06,'#c9a14a',-2.1,1,-D/2+.32,{m:.9,r:.3});s.position.y=1.45;s.rotation.z=i*Math.PI/3;g.add(s)}
+ vault(g,t){const ring=new T.Mesh(new T.TorusGeometry(.52,.07,12,40),mat('#c9a14a',{m:.9,r:.28}));ring.position.set(-2.25,1.35,-D/2+.22);g.add(ring);
+  const door=cyl(.48,.48,.16,'#3a4a55',0,0,0,{m:.7,r:.35},40);door.rotation.x=Math.PI/2;door.position.set(-2.25,1.35,-D/2+.2);g.add(door);
+  for(let i=0;i<3;i++){const s=box(.05,.62,.05,'#c9a14a',-2.25,1,-D/2+.32,{m:.9,r:.3});s.position.y=1.35;s.rotation.z=i*Math.PI/3;g.add(s)}
   for(let i=0;i<3;i++){g.add(box(1,.62,.7,'#203a48',2.25,i*.64,-1.6,{r:.5,m:.2}));g.add(box(.36,.06,.04,'#c9a14a',2.25,i*.64+.42,-1.23,{m:.9,r:.3}))}
   [[0,0],[.34,0],[.17,.16]].forEach(([a,b])=>g.add(box(.3,.14,.14,'#e6b94e',1.9+a,.78+b,.6,{m:1,r:.25})));table(g,2.05,.6,1.1,.7,'#1d2f3a');lamp(g,-2.5,1.1,'#d9b25e')},
  workshop(g,t){g.add(box(2,1.6,.05,'#c79a62',-1.9,1.1,-D/2+.13,{r:.8}));const tool=(x,y,w,h,c)=>g.add(box(w,h,.06,c,x,y,-D/2+.17,{m:.5,r:.4}));
@@ -71,8 +71,8 @@ export const kits={
   g.add(box(1.7,1.1,.05,'#f2efe4',2.0,1.2,-D/2+.13,{r:.9}));[[1.6,1.9],[2.2,1.6],[2.5,2.1],[1.9,1.4],[2.3,1.95]].forEach(([x,y])=>g.add(sph(.05,t.accent,x,y,-D/2+.18,{e:t.accent,ei:.4})));
   table(g,-1.9,.9,1.6,.7,'#a0764a','#3a2b20',.9);g.add(box(.6,.3,.35,'#d0412f',-2.2,.9,.9,{r:.4}));g.add(box(.5,.08,.3,'#2b2430',-1.5,.9,.9))},
  kitchen(g,t){g.add(box(4.4,.95,.7,'#c9c6cf',0,0,.9,{m:.8,r:.3}));g.add(box(4.5,.05,.8,'#e9e6ef',0,.95,.9,{m:.9,r:.2}));
-  g.add(box(4.2,.05,.05,'#8f8c96',0,2.7,1.15,{m:.9,r:.3}));for(let i=0;i<6;i++){const tk=plane(.32,.42,mat('#fffbf2',{r:.9,side:1}),-1.6+i*.64,2.45,1.15);tk.rotation.z=(i%2?.04:-.05);g.add(tk)}
-  for(const x of [-1.4,0,1.4]){g.add(cyl(.02,.02,.5,'#2b2430',x,2.75,.9));g.add(cyl(.05,.28,.3,'#2b2430',x,2.45,.9,{m:.6,r:.3}));g.add(cyl(.2,.2,.02,'#ff9a4a',x,2.44,.9,{e:'#ff8a3a',ei:1.4}))}
+  for(const sx of [-1,1]){g.add(box(1.3,.05,.05,'#8f8c96',sx*1.5,2.98,1.15,{m:.9,r:.3}));[1,1.6,2.1].forEach((x,i)=>{const tk=plane(.32,.42,mat('#fffbf2',{r:.9,side:1}),sx*x,2.74,1.15);tk.rotation.z=(i%2?.04:-.05);g.add(tk)})}
+  for(const x of [-1.6,1.6]){g.add(cyl(.02,.02,.5,'#2b2430',x,2.75,.9));g.add(cyl(.05,.28,.3,'#2b2430',x,2.45,.9,{m:.6,r:.3}));g.add(cyl(.2,.2,.02,'#ff9a4a',x,2.44,.9,{e:'#ff8a3a',ei:1.4}))}
   [-1.2,-.4,.9].forEach(x=>{g.add(cyl(.22,.18,.04,'#fff',x,1,.9,{r:.3}));g.add(sph(.13,t.accent,x,1.08,.9,{r:.6}))})},
  showflat(g,t){const m=new T.Group();m.add(box(.9,.55,.7,'#fbf4e6',0,0,0));const roof=new T.Mesh(new T.ConeGeometry(.66,.45,4),mat('#b5521b',{r:.6}));roof.rotation.y=Math.PI/4;roof.position.y=.78;roof.castShadow=true;m.add(roof);
   [-.22,.22].forEach(x=>m.add(box(.16,.16,.02,'#ffcf7a',x,.28,.36,{e:'#ffbf5a',ei:.8})));m.position.set(2.1,.85,.7);g.add(m);g.add(cyl(.5,.5,.85,'#f3ead6',2.1,0,.7,{r:.6}));
@@ -111,7 +111,7 @@ export const kits={
  foyer(g,t,w){for(let i=0;i<9;i++)g.add(box(1.4,.2+i*.3,.38,'#2a1a40',w/2-1.1,0,-D/2+.4+i*.38,{r:.6}));g.add(box(.06,1,3.6,'#c9a14a',w/2-1.85,1.2,-.4,{m:.9,r:.3}).rotateX(-.62));
   const rug=box(4.2,.02,2.4,'#6a2fd0',0,0,.6,{r:.95});g.add(rug);g.add(box(3.8,.025,2,'#b794f6',0,0,.6,{r:.95}));
   const ch=new T.Group();ch.add(cyl(.01,.01,.6,'#c9a14a',0,-.6,0));for(let i=0;i<8;i++){const a=i/8*Math.PI*2;ch.add(sph(.07,'#fff2d6',Math.cos(a)*.42,-.65,Math.sin(a)*.42,{e:'#ffe2a6',ei:2}))}
-  const r=new T.Mesh(new T.TorusGeometry(.42,.02,8,32),mat('#c9a14a',{m:.9,r:.3}));r.rotation.x=Math.PI/2;r.position.y=-.65;ch.add(r);ch.position.set(0,IH,.4);g.add(ch);
+  const r=new T.Mesh(new T.TorusGeometry(.42,.02,8,32),mat('#c9a14a',{m:.9,r:.3}));r.rotation.x=Math.PI/2;r.position.y=-.65;ch.add(r);ch.position.set(2.6,IH+.25,.9);g.add(ch);
   plant(g,-w/2+.6,1.4,1.4);plant(g,w/2-.6,1.8,1.1)},
  studio(g,t){table(g,1.8,.3,1.8,.8,'#d9c9f2','#2b2430');lamp(g,2.6,-.2,'#f3d9a6',.78,.7);
   const b=shelf(g,-2.25,-1.85,1.3,2.3,'#3a2a55',4);const cs=['#b794f6','#f6c3cf','#ffd36a','#7fcac3','#ff7a4d'];for(let r=0;r<4;r++)for(let i=0;i<6;i++)g.add(box(.12,.35+((i*7+r)%3)*.06,.28,cs[(i+r)%5],-2.75+i*.17,r*.575+.05,-1.85,{r:.8}));

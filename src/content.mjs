@@ -14,7 +14,7 @@ export const projects=[
  brief:'A registered Lagos finance firm (bridge finance, invoice discounting, LPO and payday loans) needed a public site and an online application flow within a one-month contract. Every application carries NIN or BVN, bank details and a government ID, data covered by the Nigeria Data Protection Act, so a leaked or lost application is a liability for the business, not just a bug.',
  role:'Contract full-stack engineer. I built it end to end in one month: the Next.js site, the Django REST API and admin workflow, and the AWS deployment.',
  approach:['Nginx serves one domain: /api and /admin go to Django and Gunicorn, everything else to Next.js. That leaves no CORS rules to get wrong and only one certificate (Let’s Encrypt, renewed by Certbot).','Applications move through an explicit status flow (new, reviewing, approved, declined). Each change is a guarded method that runs in a transaction and writes an audit log entry recording who changed it and why. Admins and owners can decide; staff can only view, with ID and account numbers masked.','NIN, BVN and account numbers are encrypted at field level with Fernet keys that can be rotated (MultiFernet). ID documents sit in a private S3 bucket with public access blocked, encryption and versioning on, and any download link is signed and expires in five minutes.','Uploads are capped at 5 MB and checked by file signature, not just the extension. Spam is held off with reCAPTCHA, a honeypot field and rate limits shared through the cache. Emails go out only after the transaction commits.','One EC2 server running Docker Compose, with RDS and S3, instead of ECS Fargate: about USD 30–45 a month against 70+, and the same Dockerfiles move to Fargate if it outgrows one box.'],
- outcome:'Live in production at manharrtancapital.com with the online application open to the public. 16 automated tests cover the application end to end, validation, rate limiting and role permissions.',
+ outcome:'Live in production at manharrtancapital.com. The online application is open to the public and has handled 4 loan applications through the review workflow so far. 16 automated tests cover the application end to end, validation, rate limiting and role permissions.',
  tools:'Next.js 16, TypeScript, Django 6.1, Django REST Framework, PostgreSQL (RDS), S3, Docker Compose, Nginx, EC2',
  note:'The code belongs to the client and stays private. I’m happy to walk through it in an interview.',
  top:['Next.js','TypeScript'],heart:['Django REST'],base:['PostgreSQL','Docker','AWS'],url:'https://manharrtancapital.com',alt:'Manharrtan Capital homepage: “Bridge the gap in your cash flow”'},
@@ -28,12 +28,12 @@ export const projects=[
  tools:'Django 6.1, Django REST Framework, SimpleJWT, PostgreSQL, Paystack, Dojah, Termii, React, TypeScript, Render, Vercel',
  top:['React','TypeScript'],heart:['Django REST','REST APIs'],base:['PostgreSQL'],url:'https://oyawork-seven.vercel.app/',repo:'https://github.com/udochi-coder/Oyawork-backend',repo2:'https://github.com/udochi-coder/Oyawork-frontend',alt:'OyaWork welcome screen reading “Find trusted workers near you”'},
 
-{id:'fooddash',t:'FoodDash',room:'The Kitchen Pass',kit:'kitchen',k:'Ordering platform · Live',y:'2025',bg:'#8e1f8c',ink:'#fff0fb',juice:'#ff5fa8',cover:'fooddash',shot:'fooddash-full',
- s:'Restaurant ordering with a Go backend. A Gin API on PostgreSQL handles JWT auth, carts, transactional orders and staff-only kitchen routes, enforces an order-status transition table, and pushes live status over WebSockets to a React client.',
+{id:'fooddash',t:'FoodDash',room:'The Kitchen Pass',kit:'kitchen',k:'Team project · Live',y:'2025',bg:'#8e1f8c',ink:'#fff0fb',juice:'#ff5fa8',cover:'fooddash',shot:'fooddash-full',
+ s:'A team-built restaurant ordering app. I designed the front end: menu, cart, checkout, live order status and the staff dashboard, on top of the team’s Go API with JWT auth, transactional orders and live status over WebSockets.',
  brief:'Ordering is where application state goes wrong: carts, orders and kitchen status have to agree, only the right person may change each one, and a customer waiting for food wants to see progress without refreshing the page.',
- role:'Personal project. I built the Go API and the React client.',
- approach:['A Go API built with Gin and GORM, versioned under /api/v1. JWT middleware protects customer routes, and a staff role middleware guards the kitchen routes (today’s orders, status changes, menu, daily summary).','Order status moves through an explicit transition table (received, preparing, ready, then delivered or picked up; cancellable before ready). Any other move returns 422, so the dashboard cannot create an impossible state.','Orders are placed in one database transaction that copies each item’s price onto the order line, so a later menu change never rewrites past orders.','A WebSocket hub pushes each update to the customer’s page; the React client reconnects if the socket drops and stops listening once the order is finished.','The API ships as a multi-stage Docker image that runs as a non-root user, with a /healthz endpoint that also checks the database.'],
- outcome:'Live: the React app on Vercel, the Go API on Render, PostgreSQL on Neon. Tests for every status transition, token checks (wrong key, expired, alg=none) and staff-only routes run in CI.',
+ role:'Team project. I designed the front end. The Go API described below was built by the team.',
+ approach:['The front end: menu browsing, a cart, checkout, a live order-status page and a staff dashboard for the kitchen, in React 19 with React Router and Tailwind CSS. An Axios interceptor attaches the login token to every request and sends the user back to sign in when it expires.','The team’s Go API is built with Gin and GORM, versioned under /api/v1. JWT middleware protects customer routes, and a staff role middleware guards the kitchen routes (today’s orders, status changes, menu, daily summary).','Order status moves through an explicit transition table (received, preparing, ready, then delivered or picked up; cancellable before ready). Any other move returns 422, so the dashboard cannot create an impossible state.','Orders are placed in one database transaction that copies each item’s price onto the order line, so a later menu change never rewrites past orders.','A WebSocket hub pushes each update to the customer’s page; the React client reconnects if the socket drops and stops listening once the order is finished.','The API ships as a multi-stage Docker image that runs as a non-root user, with a /healthz endpoint that also checks the database.'],
+ outcome:'Live: the React front end on Vercel, the team’s Go API on Render, PostgreSQL on Neon. The API’s tests for status transitions, token checks and staff-only routes run in CI.',
  tools:'Go, Gin, GORM, PostgreSQL, JWT, WebSockets, Docker, Render, React 19, Vercel',
  top:['React'],heart:['Go','REST APIs','WebSockets'],base:['PostgreSQL','Docker'],url:'https://food-dash-app-nine.vercel.app/',repo2:'https://github.com/udochi-coder/FoodDash-CloudFlare',alt:'FoodDash mobile home screen: “What are you craving?”'},
 
@@ -65,13 +65,13 @@ export const projects=[
  top:['JavaScript'],heart:['Django'],base:['PostgreSQL','Supabase','Vercel'],url:'https://jhayne-store.vercel.app/',alt:'Jhayne Store homepage: “Wigs and bundles, cut to the length you want”'},
 
 {id:'result-portal',t:'Result Portal',room:'The Records Office',kit:'records',k:'Academic results portal · Live',y:'2025',bg:'#2c3f94',ink:'#eef1ff',juice:'#8fa6ff',cover:'result-portal',shot:'result-portal-full',
- s:'Students sign in and see their academic results. My part was the backend: the Django data models and logic for managing results, plus the student sign-in and results pages.',
- brief:'Students sign in and see their academic results in one place.',
- role:'Team project. I built the backend logic and data models for managing results, and the student sign-in and results pages.',
- approach:['Django data models and business logic for managing results.','The student-facing sign-in and results pages.'],
- outcome:'Live at northstar-uni.vercel.app.',
- tools:'Python, Django, PostgreSQL',
- top:[],heart:['Python','Django'],base:['PostgreSQL','Data modelling'],url:'https://northstar-uni.vercel.app/',alt:'Result Portal sign-in screen for Northstar University'},
+ s:'Students sign in and see their results and semester GPA. A Django REST backend models sessions, departments, courses, registrations and results; staff upload scores, and nothing reaches a student until it is published. React front end.',
+ brief:'A university needs results to reach students accurately and only when they are final: staff upload scores, students see their grades and semester GPA, and nothing half-finished should leak out.',
+ role:'Personal project. I built the Django backend and the React front end.',
+ approach:['A custom user model with separate student and staff profiles, plus academic sessions, departments, courses and course registrations.','Each result hangs off a course registration (one result per registration) and records the score, grade, grade point and which staff member uploaded it.','Results and semester reports both carry an is_published flag, and the semester GPA is calculated only from published results, weighted by course units.','The API runs in Docker on Render with PostgreSQL, with Swagger docs; the React 19 front end is built with Vite and hosted on Vercel.'],
+ outcome:'Live at northstar-uni.vercel.app, with the front end and the backend in public repositories.',
+ tools:'Python, Django, Django REST Framework, PostgreSQL, Docker, Render, React 19, Vite, Vercel',
+ top:['React'],heart:['Python','Django'],base:['PostgreSQL','Docker','Data modelling'],url:'https://northstar-uni.vercel.app/',repo:'https://github.com/udochi-coder/Django-Project',repo2:'https://github.com/udochi-coder/Northstar-Uni-Frontend',alt:'Result Portal sign-in screen for Northstar University'},
 
 {id:'lumen-pharmacy',t:'Lumen Pharmacy',room:'The Apothecary',kit:'apothecary',k:'3D front-end concept · Live demo',y:'2026',bg:'#cdeedf',ink:'#0f2a1f',juice:'#e2483d',cover:'lumen-pharmacy',wide:1,
  s:'A 3D online pharmacy concept. Sixteen medicines are generated in code, with no model files: caps twist off and tablets spill, blister packs pop, syrups pour into a measuring cup. Search, a basket and a demo checkout complete the store.',
@@ -112,20 +112,20 @@ export const projects=[
 {id:'peacestore',t:'PeaceStore',room:'The Corner Shop',kit:'shop',k:'Storefront · Early React build',y:'2025',bg:'#f4a88c',ink:'#33100c',juice:'#6a3be0',cover:'ecommerce',shot:'ecommerce-full',
  s:'A responsive React storefront with product listings, a Redux cart where items can be added, updated and removed, and a checkout flow.',
  brief:'An early React build: a storefront with a cart and a checkout flow.',
- role:'I built it.',
+ role:'Personal project. I built it.',
  approach:['Responsive product listings.','A Redux cart where items can be added, updated and removed, and a checkout flow.'],
  outcome:'Live.',
  tools:'React, Redux, JavaScript',
  top:['React','JavaScript'],heart:['Redux'],base:[],url:'https://e-commerce-app-kappa-opal.vercel.app/',alt:'PeaceStore “Featured products” page'},
 
-{id:'budget-tracker',t:'Budget Tracker',room:'The Ledger Nook',kit:'ledger',k:'Personal finance app · Early React build',y:'2025',bg:'#7fcac3',ink:'#06302f',juice:'#e0a21b',cover:null,
+{id:'budget-tracker',t:'Budget Tracker',room:'The Ledger Nook',kit:'ledger',k:'Personal finance app · Early React build',y:'2025',bg:'#7fcac3',ink:'#06302f',juice:'#e0a21b',cover:'budget-tracker',wide:1,
  s:'Where did my money go? A React app for tracking income, expenses and categories, with Firebase for storage and hosting.',
  brief:'Where did my money go? An early React build for tracking income, expenses and categories.',
- role:'I built it.',
+ role:'Personal project. I built it.',
  approach:['A React app for income, expenses and categories.','Firebase for data storage and hosting.'],
  outcome:'Live.',
  tools:'React, Firebase, JavaScript',
- top:['React','JavaScript'],heart:[],base:['Firebase'],url:'https://budgettracker-632f3.web.app',alt:''}];
+ top:['React','JavaScript'],heart:[],base:['Firebase'],url:'https://budgettracker-632f3.web.app',alt:'Budget Tracker sign-in screen with email and password fields'}];
 
 /* The house, top to bottom. Ground floor is fixed: studio, foyer (double width), post room. */
 export const floors=[
@@ -138,7 +138,9 @@ export const floors=[
 export const code=[
  ['OyaWork API','https://github.com/udochi-coder/Oyawork-backend','Django REST, escrow payments, matching, 44 tests'],
  ['OyaWork client','https://github.com/udochi-coder/Oyawork-frontend','React and TypeScript'],
- ['FoodDash client','https://github.com/udochi-coder/FoodDash-CloudFlare','React, live order status over WebSockets'],
+ ['FoodDash front end','https://github.com/udochi-coder/FoodDash-CloudFlare','Team project: the React front end I designed'],
+ ['Result Portal API','https://github.com/udochi-coder/Django-Project','Django REST, publish-gated results and GPA'],
+ ['Result Portal client','https://github.com/udochi-coder/Northstar-Uni-Frontend','React and Vite'],
  ['Student Management API','https://github.com/udochi-coder/Student-Management-Service','FastAPI and MongoDB, unique indexes, 12 tests']];
 
 export const api={t:'Student Management API',tools:['Python','FastAPI','REST APIs']};
@@ -151,7 +153,7 @@ export const me={
 
 export const studio={
  bio:['Most of my work is backend: REST APIs, PostgreSQL data models, business logic in Python or Go, and deployments I can stand behind. When a product needs an interface, I build that too, in React or Next.js.','Before engineering I ran customer fulfilment, logistics, a call centre and sales teams in Lagos. That work is mostly edge cases: the wrong address, the double order, the payment that cleared but never showed up. So I ask a lot of questions before I build, and I choose simple systems I can debug quickly over clever ones.','Right now I’m a backend engineering intern at Tavcorp, I review AI-generated code at SuperAnnotate, and I teach Django at EdPassare Tech School, which keeps my fundamentals honest.'],
- strengths:[['Money and personal data, handled safely','Row-locked wallets and idempotent webhooks in OyaWork; field-level encryption and private document storage in Manharrtan.'],['States that can’t go wrong','Explicit state machines for applications, bookings and orders, with the illegal moves refused and tested.'],['Shipping to production','Docker, Nginx, AWS (EC2, RDS, S3), Render and Vercel, with deploy guides someone else can follow.'],['Full-stack when needed','React, Next.js and TypeScript on top of the APIs I build.']],
+ strengths:[['Money and personal data, handled safely','Row-locked wallets and idempotent webhooks in OyaWork; field-level encryption and private document storage in Manharrtan.'],['States that can’t go wrong','Explicit state machines for loan applications and bookings, with the illegal moves refused and tested.'],['Shipping to production','Docker, Nginx, AWS (EC2, RDS, S3), Render and Vercel, with deploy guides someone else can follow.'],['Full-stack when needed','React, Next.js and TypeScript on top of the APIs I build.']],
  process:[['Ask first','Six years in operations taught me to find out what happens after launch before writing code.'],['Model the data and the states','Get the tables, statuses and allowed moves right, and the rest of the code gets simpler.'],['Guard the edges','Validation, permissions, row locks and tests around the parts that touch money or personal data.'],['Ship and write it down','Deploy it, then document how it runs so the next person isn’t guessing.']],
  want:'Backend and full-stack roles, in Lagos or remote, and products that need a careful engineer.'};
 

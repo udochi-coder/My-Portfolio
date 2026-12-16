@@ -41,7 +41,7 @@ const flow=`<figure class="flow"><svg viewBox="0 0 640 300" role="img" aria-labe
 
 /* ---------- rooms ---------- */
 const step=(id,d)=>{const i=order.indexOf(id);return order[(i+d+order.length)%order.length]};
-const roomNav=id=>`<nav class="roomnav" aria-label="Next and previous rooms"><a href="#${step(id,-1)}" data-go="${step(id,-1)}">← ${esc(title(step(id,-1)))}</a><a href="#foyer" data-go="foyer">Foyer</a><a href="#${step(id,1)}" data-go="${step(id,1)}">${esc(title(step(id,1)))} →</a></nav>`;
+const roomNav=id=>{const n=id==='contact'?'outside':step(id,1);return `<nav class="roomnav" aria-label="Next and previous rooms"><a href="#${step(id,-1)}" data-go="${step(id,-1)}">← ${esc(title(step(id,-1)))}</a><a href="#foyer" data-go="foyer">Foyer</a><a href="#${n}" data-go="${n}">${esc(title(n))} →</a></nav>`};
 const thumb=p=>p.cover?`<img src="/assets/${p.cover}.webp" alt="" loading="lazy" width="320" height="176">`:`<span class="noimg" style="background:${p.bg};color:${p.ink}">${esc(p.t)}</span>`;
 const project=p=>{const links=[ext(p.url,`Open the live site<span class="sr">: ${esc(p.t)}</span>`)];if(p.repo)links.push(ext(p.repo,'API code','link'));if(p.repo2)links.push(ext(p.repo2,p.repo?'Client code':'Code on GitHub','link'));
  return `<article id="${p.id}" class="room project" data-room="${p.id}" style="--accent:${accent(p)}">
