@@ -34,9 +34,9 @@ export const projects=[
 {id:'irisi',t:'Ìrísí',k:'Front-end concept · Live demo',y:'2026',bg:'#b9b7bd',ink:'#18161d',juice:'#5d1234',cover:'irisi',wide:1,
  s:'An original Lagos wig brand where one model wears every wig and only the hair changes. Wigs drop onto her bare cap, swatches recolour just the hair, and shoppers compare hairlines side by side before a demo checkout.',
  top:['Next.js','React'],heart:[],base:['Vercel'],url:'https://hair-brand-3d.vercel.app/',alt:'Ìrísí wig store: the headline “The wig changes. She doesn’t.” beside the model in a long copper wig'},
-{id:'peacestore',t:'PeaceStore',k:'Storefront · Early React build',y:'2025',bg:'#f4a88c',ink:'#33100c',juice:'#6a3be0',cover:'ecommerce',
+{id:'peacestore',t:'PeaceStore',k:'Storefront · Early React build',y:'2025',bg:'#f4a88c',ink:'#33100c',juice:'#6a3be0',cover:'ecommerce',wide:1,
  s:'A responsive React storefront with product listings, a Redux cart where items can be added, updated and removed, and a checkout flow.',
- top:['React','JavaScript'],heart:['Redux'],base:[],url:'https://e-commerce-app-kappa-opal.vercel.app/',alt:'PeaceStore “Featured products” page'},
+ top:['React','JavaScript'],heart:['Redux'],base:[],url:'https://e-commerce-app-kappa-opal.vercel.app/',alt:'PeaceStore “All Products” page with category filters and product cards'},
 {id:'budget-tracker',t:'Budget Tracker',k:'Personal finance app · Early React build',y:'2025',bg:'#7fcac3',ink:'#06302f',juice:'#e0a21b',cover:'budget-tracker',wide:1,
  s:'Where did my money go? A React app for tracking income, expenses and categories, with Firebase for storage and hosting.',
  top:['React','JavaScript'],heart:[],base:['Firebase'],url:'https://budgettracker-632f3.web.app',alt:'Budget Tracker sign-in screen with email and password fields'}];
